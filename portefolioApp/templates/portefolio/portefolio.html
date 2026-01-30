@@ -1,0 +1,22 @@
+{% extends 'portefolio/base.html' %} <br />
+{% block base %}
+<h1>Hello, world!</h1>
+<br />
+<br />
+<a href="{% url 'blog:monblog' %}"> le blog </a>
+<h1>portefolioApp !!!!</h1>
+{% for portefolioApp in portefolioApps %}
+<h2>{{ portefolioApp.titre }}</h2>
+<p>{{ portefolioApp.desc }}</p>
+<img src="{{ portefolioApp.img.url }}" alt="" height="100" width="100" />
+<br />
+<br />
+{% if portefolioApp.url %}
+<a href="{{ portefolioApp.url }}">Lien</a>
+{% endif %} {% endfor %}
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+  crossorigin="anonymous"></script>
+<br />
+{% endblock %}

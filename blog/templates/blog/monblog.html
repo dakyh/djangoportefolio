@@ -1,0 +1,19 @@
+{% extends 'portefolio/base.html' %} <br />
+{% block base %}
+<h1>Hello, world!</h1>
+{% load static %}
+<a href="{% static 'blog/SWOT.pdf' %}">lien SWOT</a>
+<h1>monblog</h1>
+<h2>il y'a {{ blogs.count }} blog{{ blogs.count|pluralize }}</h2>
+{% for blog in blogs %}
+<a href="{% url 'blog:detail' blog.id %}">Voir le blog</a>
+<h2>{{ blog.titre }}</h2>
+<p>{{ blog.desc }}</p>
+<p>{{ blog.date }}</p>
+{% endfor %}
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+  crossorigin="anonymous"></script>
+<br />
+{% endblock %}
